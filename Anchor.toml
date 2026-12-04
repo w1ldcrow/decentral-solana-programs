@@ -1,0 +1,21 @@
+[toolchain]
+anchor_version = "1.2.2"
+solana_version = "4.4.1"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+decentral_deposit = "BzpeMWKroT3c1Vwib18pWXyBA3D6X89YuRygAvoh8nck"
+decentral_payout = "6sGvAYAE89LVURLHZ8K181mpd7pjXsKhWWoKzS72Srey"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "cargo test -p decentral_tests -- --test-threads=4"
+
+[hooks]
+post_build = "sed -i 's/\"r#ref\"/\"ref\"/g' target/idl/*.json target/types/*.ts"

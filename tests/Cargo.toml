@@ -1,0 +1,21 @@
+[package]
+name = "decentral_tests"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+decentral_deposit = { path = "../programs/decentral_deposit", features = ["no-entrypoint"] }
+decentral_payout = { path = "../programs/decentral_payout", features = ["no-entrypoint"] }
+anchor-lang = { version = "=1.2.2", features = ["event-cpi"] }
+anchor-spl = { version = "=1.2.2", default-features = false, features = ["solana-v3", "token", "associated_token"] }
+litesvm = "0.15.0"
+litesvm-token = "0.15.2"
+solana-message = "4"
+solana-transaction = "4"
+solana-signer = "3"
+solana-keypair = "3"
+solana-account = "4"
+solana-program-pack = "3"
+spl-token-interface = "3"
